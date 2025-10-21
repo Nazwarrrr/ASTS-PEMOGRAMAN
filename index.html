@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hak Pilih Sederhana</title>
+</head>
+<body>
+  <script>
+    alert("Menentukan Hak Pilih");
+
+    let jumlah = prompt("Ada berapa murid?");
+    jumlah = parseInt(jumlah);
+
+    let hasil = "<h2>Data Hak Pilih</h2>";
+    hasil += "<table border='1' cellspacing='0' cellpadding='5'>";
+    hasil += "<tr><th>No</th><th>Nama</th><th>Umur</th><th>Status</th><th>Hak Pilih</th></tr>";
+
+    for (let i = 1; i <= jumlah; i++) {
+      let nama = prompt("Masukkan nama lengkap murid ke-" + i + ":");
+      let umur = parseInt(prompt("Masukkan umur " + nama + ":"));
+      let status = confirm("Apakah " + nama + " sudah menikah?\nTekan OK jika sudah, Batal jika belum.");
+
+      let hakPilih = "";
+      if (umur >= 15 && status) {
+        hakPilih = "✅ Punya Hak Pilih";
+      } else {
+        hakPilih = "❌ Tidak Punya Hak Pilih";
+      }
+
+      // Tambahkan nomor urut di sini
+      hasil += "<tr><td>" + i + "</td><td>" + nama + "</td><td>" + umur + "</td><td>" + (status ? "Sudah Menikah" : "Belum Menikah") + "</td><td>" + hakPilih + "</td></tr>";
+    }
+
+    hasil += "</table>";
+    document.write(hasil);
+  </script>
+</body>
+</html>
